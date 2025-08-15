@@ -232,8 +232,11 @@ let generate_function (function_def: func_def) : func =
   { name = function_def.name; params = parameter_names; blocks = all_blocks }
 
 (* 编译单元代码生成器 *)
-let compile_unit (CompilationUnit function_list) : program =
+let compile_unit (CUnit function_list) : program =
   List.map generate_function function_list
+
+(* 保持向后兼容的函数名 *)
+let lower = compile_unit
 
 
 

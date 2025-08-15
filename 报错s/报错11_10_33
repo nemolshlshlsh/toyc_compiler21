@@ -1,0 +1,174 @@
+src/codegen/riscv.cpp: In member function ‘virtual void RISCVCodeGenerator::visit(BinaryExpression&)’:
+src/codegen/riscv.cpp:135:32: error: jump to case label
+  135 |         case BinaryExpression::LT:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:138:32: error: jump to case label
+  138 |         case BinaryExpression::LE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:142:32: error: jump to case label
+  142 |         case BinaryExpression::GT:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:145:32: error: jump to case label
+  145 |         case BinaryExpression::GE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:149:32: error: jump to case label
+  149 |         case BinaryExpression::EQ:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:153:32: error: jump to case label
+  153 |         case BinaryExpression::NE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:157:32: error: jump to case label
+  157 |         case BinaryExpression::AND:
+      |                                ^~~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:160:32: error: jump to case label
+  160 |         case BinaryExpression::OR:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘LT’ not handled in switch [-Wswitch]
+  106 |     switch (node.op) {
+      |            ^
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘LE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘GT’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘GE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘EQ’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘NE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘AND’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘OR’ not handled in switch [-Wswitch]
+make[2]: *** [CMakeFiles/compiler.dir/build.make:129: CMakeFiles/compiler.dir/src/codegen/riscv.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+src/codegen/riscv.cpp: In member function ‘virtual void RISCVCodeGenerator::visit(BinaryExpression&)’:
+src/codegen/riscv.cpp:135:32: error: jump to case label
+  135 |         case BinaryExpression::LT:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:138:32: error: jump to case label
+  138 |         case BinaryExpression::LE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:142:32: error: jump to case label
+  142 |         case BinaryExpression::GT:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:145:32: error: jump to case label
+  145 |         case BinaryExpression::GE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:149:32: error: jump to case label
+  149 |         case BinaryExpression::EQ:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:153:32: error: jump to case label
+  153 |         case BinaryExpression::NE:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:157:32: error: jump to case label
+  157 |         case BinaryExpression::AND:
+      |                                ^~~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:160:32: error: jump to case label
+  160 |         case BinaryExpression::OR:
+      |                                ^~
+src/codegen/riscv.cpp:124:25: note:   crosses initialization of ‘std::string modPositive’
+  124 |             std::string modPositive = newLabel("mod_positive");
+      |                         ^~~~~~~~~~~
+src/codegen/riscv.cpp:123:25: note:   crosses initialization of ‘std::string modNonZero’
+  123 |             std::string modNonZero = newLabel("mod_nonzero");
+      |                         ^~~~~~~~~~
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘LT’ not handled in switch [-Wswitch]
+  106 |     switch (node.op) {
+      |            ^
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘LE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘GT’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘GE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘EQ’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘NE’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘AND’ not handled in switch [-Wswitch]
+src/codegen/riscv.cpp:106:12: warning: enumeration value ‘OR’ not handled in switch [-Wswitch]
+make[2]: *** [CMakeFiles/toyc.dir/build.make:129: CMakeFiles/toyc.dir/src/codegen/riscv.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:86: CMakeFiles/compiler.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:112: CMakeFiles/toyc.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

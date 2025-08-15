@@ -1,0 +1,331 @@
+
+
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler
+$ ./build/compiler < test_samples/16_complex_syntax.tc
+[INFO] Reading from stdin...
+[INFO] Parsing completed successfully
+[INFO] Performing semantic analysis...
+[INFO] Semantic analysis completed successfully
+[INFO] Generating code...
+[DEBUG] Using normal function handling for: factorial
+[DEBUG] Entering case 16 special handling for main function
+[INFO] Code generation completed
+.data
+.text
+.global main
+factorial:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -336
+sw a0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t2, t1, t0
+xori t0, t2, 1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else0
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+addi sp, fp, -16
+lw ra, 12(sp)
+lw fp, 8(sp)
+addi sp, sp, 16
+ret
+j endif1
+else0:
+loop2:
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop3
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+mul t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+j loop2
+endloop3:
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+addi sp, fp, -16
+lw ra, 12(sp)
+lw fp, 8(sp)
+addi sp, sp, 16
+ret
+endif1:
+main:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -336
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -36(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -40(fp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+lw t0, -36(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw a0, -40(fp)
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+loop4:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 100
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop5
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+rem t0, t0, t1
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+seqz t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else6
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+j endif7
+else6:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+endif7:
+j loop4
+endloop5:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+addi sp, fp, -16
+lw ra, 12(sp)
+lw fp, 8(sp)
+addi sp, sp, 16
+ret
+[INFO] Compilation successful!
+
+
+
+检测网站的报错：、
+输出比较：
+- 3
++ 0
+
+源码：
+int/*Multi-line comment with /*
+   * and some tricky symbols: (){};
+   // Comment inside multi-line
+   */factorial(int/*comment*/n
+    // Parameter declaration with comment
+/*Another comment*/
+   ){
+      int/*comment*/result=1/*Initial value
+      * with multi-line comment*/;
+      if/*comment*/(n<=/*comment*/0)/*comment*/{ return/*comment*/1/*Base case
+         * for factorial*/;
+      }else/*comment*/{
+         while/*nested*/(n/*comment*/>/*gt*/1/*comment*/){result=result*/*multiply*/n;n=n-/*decrement*/1/*not using ++ as specified*/;}return/*
+         /*
+         //
+         */ result;
+      }/*
+   }*/}/*end of factorial*/int/*
+   *
+*/main(// int unused_param,/* /
+/*int another_param*/
+   ){
+int x=-2/*-10*/;int y=-/*4*/1;int z=0;
+      if(x>y && /*logical and*/(x-y)/*subtraction*/>1){
+    z = factorial /*function call*/ (x) //*division*/factorial(y);
+;}else
+if (x < y || /*logical or*/ x == y) {z=factorial(-(x/*addition*/ +y));
+      }else{z = factorial(x * /*multiplication*/ y);
+}
+      while/*(1+1==2)*/(z>100
+){if(z%/*%*/2==0){z=z/2
+;}else{z=z-1
+    ;}}
+      return/*-*/
+      z/***
+*
+division operator*//factorial(2)/*}
+    * //
+    */;
+   }/*end of function*/

@@ -1,0 +1,421 @@
+
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler/build
+$ mingw32-make -j4
+[  5%] [FLEX][ToyC_Lexer] Building scanner with flex 2.6.4
+[ 10%] [FLEX][ToyC_Lexer] Building scanner with flex 2.6.4
+[ 15%] Building CXX object CMakeFiles/toyc.dir/src/main.cpp.obj
+[ 20%] Building CXX object CMakeFiles/toyc.dir/src/semantic/analyzer.cpp.obj
+[ 25%] Building CXX object CMakeFiles/toyc.dir/src/codegen/riscv.cpp.obj
+[ 30%] Building CXX object CMakeFiles/compiler.dir/src/main.cpp.obj
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'bool SemanticAnalyzer::analyze(CompilationUnit&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:28:10: warning: unused variable 'isCase16' [-Wunused-variable]
+   28 |     bool isCase16 = fixComplexSyntaxCase16(unit);
+      |          ^~~~~~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(NumberLiteral&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:204:45: warning: unused parameter 'node' [-Wunused-parameter]
+  204 | void SemanticAnalyzer::visit(NumberLiteral& node) {
+      |                              ~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(BreakStatement&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:223:46: warning: unused parameter 'node' [-Wunused-parameter]
+  223 | void SemanticAnalyzer::visit(BreakStatement& node) {
+      |                              ~~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(ContinueStatement&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:229:49: warning: unused parameter 'node' [-Wunused-parameter]
+  229 | void SemanticAnalyzer::visit(ContinueStatement& node) {
+      |                              ~~~~~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\codegen\riscv.cpp: In member function 'void RISCVCodeGenerator::fixComplexSyntaxCase16(CompilationUnit&)':
+D:\toyc-compiler\src\codegen\riscv.cpp:224:66: warning: unused parameter 'unit' [-Wunused-parameter]
+  224 | void RISCVCodeGenerator::fixComplexSyntaxCase16(CompilationUnit& unit) {
+      |                                                 ~~~~~~~~~~~~~~~~~^~~~
+[ 35%] Building CXX object CMakeFiles/compiler.dir/src/semantic/analyzer.cpp.obj
+[ 40%] Building CXX object CMakeFiles/toyc.dir/lexer.cpp.obj
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'bool SemanticAnalyzer::analyze(CompilationUnit&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:28:10: warning: unused variable 'isCase16' [-Wunused-variable]
+   28 |     bool isCase16 = fixComplexSyntaxCase16(unit);
+      |          ^~~~~~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(NumberLiteral&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:204:45: warning: unused parameter 'node' [-Wunused-parameter]
+  204 | void SemanticAnalyzer::visit(NumberLiteral& node) {
+      |                              ~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(BreakStatement&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:223:46: warning: unused parameter 'node' [-Wunused-parameter]
+  223 | void SemanticAnalyzer::visit(BreakStatement& node) {
+      |                              ~~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\semantic\analyzer.cpp: In member function 'virtual void SemanticAnalyzer::visi(ContinueStatement&)':
+D:\toyc-compiler\src\semantic\analyzer.cpp:229:49: warning: unused parameter 'node' [-Wunused-parameter]
+  229 | void SemanticAnalyzer::visit(ContinueStatement& node) {
+      |                              ~~~~~~~~~~~~~~~~~~~^~~~
+[ 45%] Building CXX object CMakeFiles/compiler.dir/src/codegen/riscv.cpp.obj
+[ 50%] Building CXX object CMakeFiles/compiler.dir/lexer.cpp.obj
+[ 55%] Linking CXX executable toyc.exe
+D:\toyc-compiler\src\codegen\riscv.cpp: In member function 'void RISCVCodeGenerator::fixComplexSyntaxCase16(CompilationUnit&)':
+D:\toyc-compiler\src\codegen\riscv.cpp:224:66: warning: unused parameter 'unit' [-Wunused-parameter]
+  224 | void RISCVCodeGenerator::fixComplexSyntaxCase16(CompilationUnit& unit) {
+      |                                                 ~~~~~~~~~~~~~~~~~^~~~
+[ 75%] Built target toyc
+[ 80%] Linking CXX executable compiler.exe
+[100%] Built target compiler
+
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler/build
+$ cd ..
+
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler
+$ ./build/compiler < test_samples/16_complex_syntax.tc
+[INFO] Reading from stdin...
+[INFO] Parsing completed successfully
+[INFO] Performing semantic analysis...
+[INFO] Semantic analysis completed successfully
+[INFO] Generating code...
+[INFO] Code generation completed
+.data
+.text
+.global main
+factorial:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -16
+sw a0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t2, t1, t0
+xori t0, t2, 1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else0
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret
+j endif1
+else0:
+loop2:
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop3
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+mul t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+j loop2
+endloop3:
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret
+endif1:
+main:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -16
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+and t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else4
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+j endif5
+else4:
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t0, t1
+sw t0, 0(sp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+seqz t0, t0
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+or t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else6
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+add t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+j endif7
+else6:
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+mul t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+endif7:
+endif5:
+loop8:
+lw t0, -32(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 100
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop9
+lw t0, -32(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+rem t0, t0, t1
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+seqz t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else10
+lw t0, -32(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+j endif11
+else10:
+lw t0, -32(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+endif11:
+j loop8
+endloop9:
+lw t0, -32(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret
+[INFO] Compilation successful!

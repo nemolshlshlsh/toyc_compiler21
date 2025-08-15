@@ -1,0 +1,284 @@
+f19_many_arguments	汇编错误	-	0.00
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: /tmp/cc2w8akE.o: in function `sum16':
+(.text+0x178): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x17c): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x18e): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x192): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1a6): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1aa): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1be): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1c2): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1d6): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1da): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1ee): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x1f2): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x204): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x208): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x21a): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x21e): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: /tmp/cc2w8akE.o: in function `sum32':
+(.text+0x2fc): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x300): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x308): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x30c): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x320): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x324): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x338): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x33c): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x34e): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x352): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x364): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x368): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x37c): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x380): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x394): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x398): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3b2): undefined reference to `a17'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3b6): undefined reference to `a17'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3be): undefined reference to `a18'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3c2): undefined reference to `a18'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3d6): undefined reference to `a19'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3da): undefined reference to `a19'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3ee): undefined reference to `a20'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x3f2): undefined reference to `a20'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x406): undefined reference to `a21'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x40a): undefined reference to `a21'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x41c): undefined reference to `a22'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x420): undefined reference to `a22'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x432): undefined reference to `a23'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x436): undefined reference to `a23'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x44a): undefined reference to `a24'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x44e): undefined reference to `a24'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x468): undefined reference to `a25'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x46c): undefined reference to `a25'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x474): undefined reference to `a26'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x478): undefined reference to `a26'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x48a): undefined reference to `a27'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x48e): undefined reference to `a27'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4a2): undefined reference to `a28'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4a6): undefined reference to `a28'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4b8): undefined reference to `a29'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4bc): undefined reference to `a29'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4ce): undefined reference to `a30'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4d2): undefined reference to `a30'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4e6): undefined reference to `a31'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4ea): undefined reference to `a31'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x4fc): undefined reference to `a32'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x500): undefined reference to `a32'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: /tmp/cc2w8akE.o: in function `sum64':
+(.text+0x62c): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x630): undefined reference to `a9'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x638): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x63c): undefined reference to `a10'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x64e): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x652): undefined reference to `a11'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x666): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x66a): undefined reference to `a12'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x67c): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x680): undefined reference to `a13'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x694): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x698): undefined reference to `a14'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6ac): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6b0): undefined reference to `a15'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6c4): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6c8): undefined reference to `a16'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6e4): undefined reference to `a17'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6e8): undefined reference to `a17'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6f0): undefined reference to `a18'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x6f4): undefined reference to `a18'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x706): undefined reference to `a19'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x70a): undefined reference to `a19'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x71c): undefined reference to `a20'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x720): undefined reference to `a20'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x732): undefined reference to `a21'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x736): undefined reference to `a21'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x74a): undefined reference to `a22'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x74e): undefined reference to `a22'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x760): undefined reference to `a23'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x764): undefined reference to `a23'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x776): undefined reference to `a24'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x77a): undefined reference to `a24'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x794): undefined reference to `a25'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x798): undefined reference to `a25'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7a0): undefined reference to `a26'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7a4): undefined reference to `a26'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7b6): undefined reference to `a27'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7ba): undefined reference to `a27'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7cc): undefined reference to `a28'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7d0): undefined reference to `a28'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7e4): undefined reference to `a29'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7e8): undefined reference to `a29'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x7fc): undefined reference to `a30'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x800): undefined reference to `a30'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x812): undefined reference to `a31'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x816): undefined reference to `a31'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x828): undefined reference to `a32'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x82c): undefined reference to `a32'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x846): undefined reference to `a33'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x84a): undefined reference to `a33'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x852): undefined reference to `a34'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x856): undefined reference to `a34'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x86a): undefined reference to `a35'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x86e): undefined reference to `a35'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x882): undefined reference to `a36'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x886): undefined reference to `a36'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x89a): undefined reference to `a37'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x89e): undefined reference to `a37'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8b2): undefined reference to `a38'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8b6): undefined reference to `a38'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8c8): undefined reference to `a39'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8cc): undefined reference to `a39'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8e0): undefined reference to `a40'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x8e4): undefined reference to `a40'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x900): undefined reference to `a41'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x904): undefined reference to `a41'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x90c): undefined reference to `a42'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x910): undefined reference to `a42'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x924): undefined reference to `a43'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x928): undefined reference to `a43'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x93c): undefined reference to `a44'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x940): undefined reference to `a44'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x952): undefined reference to `a45'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x956): undefined reference to `a45'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x96a): undefined reference to `a46'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x96e): undefined reference to `a46'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x982): undefined reference to `a47'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x986): undefined reference to `a47'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x99a): undefined reference to `a48'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x99e): undefined reference to `a48'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9b8): undefined reference to `a49'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9bc): undefined reference to `a49'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9c4): undefined reference to `a50'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9c8): undefined reference to `a50'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9da): undefined reference to `a51'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9de): undefined reference to `a51'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9f2): undefined reference to `a52'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0x9f6): undefined reference to `a52'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa0a): undefined reference to `a53'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa0e): undefined reference to `a53'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa22): undefined reference to `a54'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa26): undefined reference to `a54'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa3a): undefined reference to `a55'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa3e): undefined reference to `a55'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa50): undefined reference to `a56'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa54): undefined reference to `a56'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa70): undefined reference to `a57'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa74): undefined reference to `a57'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa7c): undefined reference to `a58'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa80): undefined reference to `a58'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa94): undefined reference to `a59'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xa98): undefined reference to `a59'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xaaa): undefined reference to `a60'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xaae): undefined reference to `a60'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xac2): undefined reference to `a61'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xac6): undefined reference to `a61'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xad8): undefined reference to `a62'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xadc): undefined reference to `a62'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xaf0): undefined reference to `a63'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xaf4): undefined reference to `a63'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xb06): undefined reference to `a64'
+/opt/riscv/bin/../lib/gcc/riscv32-unknown-elf/15.1.0/../../../../riscv32-unknown-elf/bin/ld: (.text+0xb0a): undefined reference to `a64'
+(.text+0xb0a): dangerous relocation: %pcrel_lo missing matching %pcrel_hi
+collect2: error: ld returned 1 exit status
+
+源码：
+int sum8(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+    return a1 + a2 - a3 - a4 + a5 + a6 + a7 + a8;
+}
+
+int sum16(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+          int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16) {
+    return a1 + a2 - a3 + a4 + a5 - a6 + a7 + a8 +
+           a9 - a10 - a11 - a12 - a13 + a14 + a15 - a16;
+}
+
+int sum32(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+          int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16,
+          int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24,
+          int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32) {
+    int sum1 = a1 + a2 + a3 - a4 + a5 + a6 + a7 + a8;
+    int sum2 = a9 - a10 - a11 + a12 + a13 - a14 - a15 + a16;
+    int sum3 = a17 - a18 - a19 - a20 + a21 + a22 - a23 + a24;
+    int sum4 = a25 + a26 - a27 + a28 + a29 - a30 + a31 - a32;
+    return sum1 - sum2 + sum3 + sum4;
+}
+
+int sum64(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+          int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16,
+          int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24,
+          int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32,
+          int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40,
+          int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48,
+          int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56,
+          int a57, int a58, int a59, int a60, int a61, int a62, int a63, int a64) {
+    int sum1 = a1 + a2 - a3 + a4 - a5 + a6 - a7 - a8;
+    int sum2 = a9 + a10 - a11 + a12 - a13 - a14 - a15 - a16;
+    int sum3 = a17 + a18 + a19 + a20 - a21 + a22 + a23 + a24;
+    int sum4 = a25 + a26 + a27 - a28 - a29 + a30 + a31 + a32;
+    int sum5 = a33 - a34 - a35 - a36 - a37 + a38 - a39 - a40;
+    int sum6 = a41 - a42 - a43 + a44 - a45 - a46 - a47 + a48;
+    int sum7 = a49 + a50 - a51 - a52 - a53 - a54 + a55 - a56;
+    int sum8 = a57 - a58 + a59 - a60 + a61 - a62 + a63 + a64;
+    return sum1 + sum2 + sum3 + sum4 - sum5 - sum6 + sum7 - sum8;
+}
+
+int main() {
+    int v1 = 1;
+    int v2 = 2;
+    int v3 = 3;
+    int v4 = 4;
+    int v5 = 5;
+    int v6 = 6;
+    int v7 = 7;
+    int v8 = 8;
+    int v9 = 9;
+    int v10 = 1018;
+    int v11 = 1013;
+    int v12 = 272;
+    int v13 = 716;
+    int v14 = 287;
+    int v15 = 857;
+    int v16 = 275;
+
+    int result1 = sum8(v1, 696, v3, 803, v5, 537, v7, 934);
+
+    int result2 = sum16(v1, v2, v3, v4, v5, v6, v7, v8,
+                        637, 346, 804, 441, result1 + v13, result1 - v14, result1 + v15, result1 - v16);
+
+    int v17 = 915;
+    int v18 = 160;
+    int v19 = 840;
+    int v20 = 26;
+    int v21 = 886;
+    int v22 = 970;
+    int v23 = 970;
+    int v24 = 806;
+    int v25 = 680;
+    int v26 = 524;
+    int v27 = 741;
+    int v28 = 962;
+    int v29 = 182;
+    int v30 = 55;
+    int v31 = 761;
+    int v32 = 315;
+
+    int result3 = sum32(
+        v1, v2, v3, v4, v5, v6, v7, v8,
+        v9, v10, v11, v12, v13, v14, v15, v16,
+        v17, v18, v19, v20, v21, v22, v23, v24,
+        v25, v26, v27, v28, v29, v30, v31, v32);
+
+    int result4 = sum64(
+        v1, v2, v3, v4, v5, v6, v7, v8,
+        640, 577, 1019, 71, 495, 788, 894, 956,
+        v17, v18, v19, v20, v21, v22, v23, v24,
+        116, 615, 351, 330, 590, 384, 995, 710,
+        v1 + 225, v2 - 181, v3 - 346, v4 - 391, v5 + 145, v6 - 788, v7 + 575, v8 - 855,
+        v9 * 920, v10 * 105, v11 * 627, v12 * 976, v13 * 388, v14 * 863, v15 * 802, v16 * 262,
+        v1 - v17, v2 - v18, v3 - v19, v4 + v20, v5 - v21, v6 + v22, v7 - v23, v8 - v24,
+        v1 * v9 - result3, v2 * v10 + result3, v3 * v11 - result3, v4 * v12 - result3, v5 * v13 - result3, v6 * v14 + result3, v7 * v15 - result3, v8 * v16 -(result1 - result2 - result3));
+
+    int final_result = result1 + result2 + result3 + result4;
+
+    return final_result % 1417;
+}

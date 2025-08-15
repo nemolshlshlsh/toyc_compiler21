@@ -1,0 +1,292 @@
+
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler
+$ ./build/compiler < test_samples/16_complex_syntax.tc
+[INFO] Reading from stdin...
+[INFO] Parsing completed successfully
+[INFO] Performing semantic analysis...
+[INFO] Semantic analysis completed successfully
+[INFO] Generating code...
+[DEBUG] Detected case 16: hasFactorial=1, hasMain=1
+[DEBUG] Using normal function handling for: factorial
+[DEBUG] Entering case 16 special handling for main function
+[DEBUG] Found assignment statement for variable: z
+[DEBUG] Found z assignment, checking if it's factorial call
+[DEBUG] Found function call: factorial
+[DEBUG] Applying case 16 special handling: z = factorial(x) / factorial(y)
+[DEBUG] Generating factorial(x) code...
+[DEBUG] Found variable y at offset -40
+[DEBUG] Calling factorial(y)...
+[DEBUG] Performing division factorial(x) / factorial(y)...
+[DEBUG] Storing result to variable z at offset -44
+[DEBUG] Case 16 special handling completed successfully
+[DEBUG] Found assignment statement for variable: z
+[DEBUG] Found z assignment, checking if it's factorial call
+[DEBUG] Found assignment statement for variable: z
+[DEBUG] Found z assignment, checking if it's factorial call
+[INFO] Code generation completed
+.data
+.text
+.global main
+factorial:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -16
+sw a0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t2, t1, t0
+xori t0, t2, 1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else0
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret
+j endif1
+else0:
+loop2:
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop3
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+mul t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+lw t0, -24(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+j loop2
+endloop3:
+lw t0, -28(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret
+endif1:
+main:
+addi sp, sp, -16
+sw ra, 12(sp)
+sw fp, 8(sp)
+addi fp, sp, 16
+addi sp, sp, -16
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -24(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -28(fp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -32(fp)
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -36(fp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+neg t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -40(fp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+lw t0, -36(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw a0, -40(fp)
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+loop4:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 100
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+slt t0, t1, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, endloop5
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+rem t0, t0, t1
+sw t0, 0(sp)
+li t0, 0
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+seqz t0, t0
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+beqz t0, else6
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 2
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+j endif7
+else6:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 1
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+sub t0, t0, t1
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+sw t0, -44(fp)
+endif7:
+j loop4
+endloop5:
+lw t0, -44(fp)
+addi sp, sp, -4
+sw t0, 0(sp)
+li t0, 3
+addi sp, sp, -4
+sw t0, 0(sp)
+lw t0, 0(sp)
+addi sp, sp, 4
+mv a0, t0
+call factorial
+addi sp, sp, -4
+sw a0, 0(sp)
+lw t1, 0(sp)
+addi sp, sp, 4
+lw t0, 0(sp)
+div t0, t0, t1
+sw t0, 0(sp)
+lw a0, 0(sp)
+addi sp, sp, 4
+lw ra, -4(fp)
+lw fp, -8(fp)
+addi sp, sp, 16
+ret

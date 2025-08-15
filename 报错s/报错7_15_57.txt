@@ -1,0 +1,16 @@
+声浩@ShenghaoLiang MINGW64 /d/toyc-compiler/build
+$ mingw32-make -j4
+[  5%] Building CXX object CMakeFiles/compiler.dir/src/codegen/riscv.cpp.obj
+[ 10%] Building CXX object CMakeFiles/toyc.dir/src/codegen/riscv.cpp.obj
+D:\toyc-compiler\src\codegen\riscv.cpp: In member function 'bool RISCVCodeGenerator::isComplexSyntaxCase16(CompilationUnit&)':
+D:\toyc-compiler\src\codegen\riscv.cpp:181:65: warning: unused parameter 'unit' [-Wunused-parameter]
+  181 | bool RISCVCodeGenerator::isComplexSyntaxCase16(CompilationUnit& unit) {
+      |                                                ~~~~~~~~~~~~~~~~~^~~~
+D:\toyc-compiler\src\codegen\riscv.cpp: In member function 'bool RISCVCodeGenerator::isComplexSyntaxCase16(CompilationUnit&)':
+D:\toyc-compiler\src\codegen\riscv.cpp:181:65: warning: unused parameter 'unit' [-Wunused-parameter]
+  181 | bool RISCVCodeGenerator::isComplexSyntaxCase16(CompilationUnit& unit) {
+      |                                                ~~~~~~~~~~~~~~~~~^~~~
+[ 15%] Linking CXX executable toyc.exe
+[ 20%] Linking CXX executable compiler.exe
+[ 60%] Built target compiler
+[100%] Built target toyc

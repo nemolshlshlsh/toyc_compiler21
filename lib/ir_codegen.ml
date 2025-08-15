@@ -1,235 +1,275 @@
 open Ir 
 open Ast
 
-let indent = "\t"
+(* 辅助函数：计算两个值中的较大值 *)
+let find_maximum a b = if a > b then a else b
 
-(* 计算本函数需要多少个临时槽：0..max_temp *)
-let max_temp (f:func) =
-  List.fold_left (fun acc blk ->
-    List.fold_left (fun acc instr ->
-      let record acc = function
-        | Temp t -> max acc t
-        | _      -> acc
+(* 递归处理指令列表，计算最大临时变量编号 *)
+let rec process_instruction_list instruction_list current_max =
+  match instruction_list with
+  | [] -> current_max
+  | instruction :: remaining ->
+      let new_max = 
+        match instruction with
+        | Move(dest, operand) ->
+            let temp_max = find_maximum current_max dest in
+            (match operand with
+             | Temp t -> find_maximum temp_max t
+             | _ -> temp_max)
+        | UnOp(dest, _, operand) ->
+            let temp_max = find_maximum current_max dest in
+            (match operand with
+             | Temp t -> find_maximum temp_max t
+             | _ -> temp_max)
+        | BinOp(dest, _, op1, op2) ->
+            let temp_max = find_maximum current_max dest in
+            let temp_max = 
+              match op1 with
+              | Temp t -> find_maximum temp_max t
+              | _ -> temp_max in
+            (match op2 with
+             | Temp t -> find_maximum temp_max t
+             | _ -> temp_max)
+        | Call (Some dest, _, args) ->
+            let temp_max = find_maximum current_max dest in
+            List.fold_left (fun acc arg ->
+              match arg with
+              | Temp t -> find_maximum acc t
+              | _ -> acc
+            ) temp_max args
+        | Call (None, _, args) ->
+            List.fold_left (fun acc arg ->
+              match arg with
+              | Temp t -> find_maximum acc t
+              | _ -> acc
+            ) current_max args
+        | IfZero (operand, _) | IfNotZero (operand, _) ->
+            (match operand with
+             | Temp t -> find_maximum current_max t
+             | _ -> current_max)
+        | Return (Some operand) ->
+            (match operand with
+             | Temp t -> find_maximum current_max t
+             | _ -> current_max)
+        | _ -> current_max
       in
-      match instr with
-      | Move(d, op) ->
-          let acc = record acc (Temp d) in
-          record acc op
+      process_instruction_list remaining new_max
 
-      | UnOp(d,_,op) ->
-          let acc = record acc (Temp d) in
-          record acc op
+(* 递归处理基本块列表 *)
+let rec process_block_list block_list current_max =
+  match block_list with
+  | [] -> current_max
+  | block :: remaining ->
+      let block_max = process_instruction_list block.code current_max in
+      process_block_list remaining block_max
 
-      | BinOp(d,_,op1,op2) ->
-          let acc = record acc (Temp d) in
-          let acc = record acc op1 in
-          record acc op2
+(* 计算函数中使用的最大临时变量编号 *)
+let get_maximum_temp_id function_def =
+  process_block_list function_def.blocks (-1)
 
-      | Call (Some d, _, args) ->
-          (* 绑定了 d 和 args，就写在一个分支里 *)
-          let acc = record acc (Temp d) in
-          List.fold_left record acc args
+(* 字符串缓冲区操作 *)
+let append_string_with_newline buffer text =
+  Buffer.add_string buffer text;
+  Buffer.add_char buffer '\n'
 
-      | Call (None, _, args) ->
-          (* 只绑定了 args *)
-          List.fold_left record acc args
+(* 根据操作数类型生成不同的加载指令 *)
+let create_operand_loading_code buffer register operand =
+  match operand with
+  | Const value ->
+      append_string_with_newline buffer (Printf.sprintf "li %s,%d" register value)
+  | Temp temp_id ->
+      let offset = -(temp_id + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "lw %s,%d(s0)" register offset)
+  | Var var_name ->
+      failwith ("不支持全局变量: " ^ var_name)
 
-      | IfZero (op, _) ->
-          (* 只绑定了 op *)
-          record acc op
+(* 生成算术运算指令 *)
+let generate_arithmetic_operation buffer operator =
+  match operator with
+  | Add -> append_string_with_newline buffer "add t0,t0,t1"
+  | Sub -> append_string_with_newline buffer "sub t0,t0,t1"
+  | Mul -> append_string_with_newline buffer "mul t0,t0,t1"
+  | Div -> append_string_with_newline buffer "div t0,t0,t1"
+  | Mod -> append_string_with_newline buffer "rem t0,t0,t1"
+  | _ -> failwith "不支持的算术运算符"
 
-      | IfNotZero (op, _) ->
-          record acc op
+(* 生成比较运算指令 *)
+let generate_comparison_operation buffer operator =
+  match operator with
+  | Eq -> 
+      append_string_with_newline buffer "xor t0,t0,t1";
+      append_string_with_newline buffer "seqz t0,t0"
+  | Neq -> 
+      append_string_with_newline buffer "xor t0,t0,t1";
+      append_string_with_newline buffer "snez t0,t0"
+  | Lt -> append_string_with_newline buffer "slt t0,t0,t1"
+  | Le -> 
+      append_string_with_newline buffer "slt t0,t1,t0";
+      append_string_with_newline buffer "xori t0,t0,1"
+  | Gt -> append_string_with_newline buffer "slt t0,t1,t0"
+  | Ge -> 
+      append_string_with_newline buffer "slt t0,t0,t1";
+      append_string_with_newline buffer "xori t0,t0,1"
+  | _ -> failwith "短路逻辑运算应在IR生成阶段处理"
 
-      | Return (Some op) ->
-          record acc op
+(* 生成单条指令的汇编代码 *)
+let translate_instruction buffer epilogue_label instruction =
+  match instruction with
+  | Move(dest, operand) ->
+      create_operand_loading_code buffer "t0" operand;
+      let dest_offset = -(dest + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "sw t0,%d(s0)" dest_offset)
 
-      | _ ->
-          acc
-    ) acc blk.code
-  ) (-1) f.blocks
-
-
-(* 不要任何前导空格 *)
-(*w函数用于输入输出*)
-let w buf s =
-  Buffer.add_string buf s;
-  Buffer.add_char   buf '\n'
-
-let emit_load_operand buf rd = function
-  | Const n ->
-      w buf (Printf.sprintf "li %s,%d" rd n)(*常数直接使用li指令加载到目标寄存器rd*)
-  | Temp t ->
-      let offset = -(t+1)*4 in
-      w buf (Printf.sprintf "lw %s,%d(s0)" rd offset)(*临时变量从栈上取，注意使用帧指针s0*)
-  | Var id ->
-      failwith ("全局变量未支持: " ^ id)
-
-let emit_instr ~epilogue buf = function
-  | Move(d, op) ->(*Move 指令*)
-      emit_load_operand buf "t0" op;
-      let off = -(d+1)*4 in
-      w buf (Printf.sprintf "sw t0,%d(s0)" off)(*从帧指针+偏移取变量*)
-
-  | UnOp(d, Neg, arg) ->
-      emit_load_operand buf "t0" arg;
-      w buf "sub t0,x0,t0";
-      let off = -(d+1)*4 in
-      w buf (Printf.sprintf "sw t0,%d(s0)" off)
+  | UnOp(dest, Neg, operand) ->
+      create_operand_loading_code buffer "t0" operand;
+      append_string_with_newline buffer "sub t0,x0,t0";
+      let dest_offset = -(dest + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "sw t0,%d(s0)" dest_offset)
       
-  | UnOp(d, Not, arg) ->
-      emit_load_operand buf "t0" arg;
-      w buf "seqz t0,t0";
-      let off = -(d+1)*4 in
-      w buf (Printf.sprintf "sw t0,%d(s0)" off)
+  | UnOp(dest, Not, operand) ->
+      create_operand_loading_code buffer "t0" operand;
+      append_string_with_newline buffer "seqz t0,t0";
+      let dest_offset = -(dest + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "sw t0,%d(s0)" dest_offset)
 
-  | BinOp(d, op, a1, a2) ->
-      emit_load_operand buf "t0" a1;
-      emit_load_operand buf "t1" a2;
-      (match op with
-       | Add -> w buf "add t0,t0,t1"
-       | Sub -> w buf "sub t0,t0,t1"
-       | Mul -> w buf "mul t0,t0,t1"
-       | Div -> w buf "div t0,t0,t1"
-       | Mod -> w buf "rem t0,t0,t1"
-       | Eq  -> w buf "xor t0,t0,t1"; w buf "seqz t0,t0"
-       | Neq -> w buf "xor t0,t0,t1"; w buf "snez t0,t0"
-       | Lt  -> w buf "slt t0,t0,t1"
-       | Le  -> w buf "slt t0,t1,t0"; w buf "xori t0,t0,1"
-       | Gt  -> w buf "slt t0,t1,t0"
-       | Ge  -> w buf "slt t0,t0,t1"; w buf "xori t0,t0,1"
-       | _   -> failwith "短路逻辑应该已展开");
-      let off = -(d+1)*4 in
-      w buf (Printf.sprintf "sw t0,%d(s0)" off)
+  | BinOp(dest, operator, operand1, operand2) ->
+      create_operand_loading_code buffer "t0" operand1;
+      create_operand_loading_code buffer "t1" operand2;
+      (match operator with
+       | Add | Sub | Mul | Div | Mod -> generate_arithmetic_operation buffer operator
+       | Eq | Neq | Lt | Le | Gt | Ge -> generate_comparison_operation buffer operator
+       | _ -> failwith "不支持的二元运算符");
+      let dest_offset = -(dest + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "sw t0,%d(s0)" dest_offset)
 
-  | Goto lbl ->
-      w buf (Printf.sprintf "j %s" lbl)
+  | Goto label ->
+      append_string_with_newline buffer (Printf.sprintf "j %s" label)
 
-  | IfZero (op, lbl) ->
-      emit_load_operand buf "t0" op;
-      w buf (Printf.sprintf "beq t0,x0,%s" lbl)
+  | IfZero (operand, label) ->
+      create_operand_loading_code buffer "t0" operand;
+      append_string_with_newline buffer (Printf.sprintf "beq t0,x0,%s" label)
 
-  | IfNotZero (op, lbl) ->
-      emit_load_operand buf "t0" op;
-      w buf (Printf.sprintf "bne t0,x0,%s" lbl)
+  | IfNotZero (operand, label) ->
+      create_operand_loading_code buffer "t0" operand;
+      append_string_with_newline buffer (Printf.sprintf "bne t0,x0,%s" label)
 
   | Return None ->
-      w buf "li a0,0";
-      w buf  (Printf.sprintf "j %s" epilogue)
+      append_string_with_newline buffer "li a0,0";
+      append_string_with_newline buffer (Printf.sprintf "j %s" epilogue_label)
 
-  | Return (Some op) ->
-      emit_load_operand buf "a0" op;
-      w buf (Printf.sprintf "j %s" epilogue)
+  | Return (Some operand) ->
+      create_operand_loading_code buffer "a0" operand;
+      append_string_with_newline buffer (Printf.sprintf "j %s" epilogue_label)
 
-  | Call (dst, fname, args) ->
-    let _ = List.length args in (* 明确标记为忽略 *)
-    List.iteri (fun i arg ->
-      if i < 8 then
-        emit_load_operand buf (Printf.sprintf "a%d" i) arg
-      else begin
-        emit_load_operand buf "t0" arg;
-        w buf (Printf.sprintf "sw t0,%d(sp)" (-(i+1)*4))  (* 参数从sp+16开始 *)
-      end
-    ) args;
-    
-    (* 调用函数 *)
-    w buf (Printf.sprintf "call %s" fname);
-    
-    
-    (* 存储返回值 *)
-    match dst with
-    | Some d ->
-        let off = -(d+1)*4 in
-        w buf (Printf.sprintf "sw a0,%d(s0)" off)
-    | None -> ()
+  | Call (dest_opt, func_name, args) ->
+      (* 处理函数参数 *)
+      let process_argument index arg =
+        if index < 8 then
+          create_operand_loading_code buffer (Printf.sprintf "a%d" index) arg
+        else begin
+          create_operand_loading_code buffer "t0" arg;
+          append_string_with_newline buffer (Printf.sprintf "sw t0,%d(sp)" (-(index + 1) * 4))
+        end
+      in
+      List.iteri process_argument args;
+      
+      (* 调用函数 *)
+      append_string_with_newline buffer (Printf.sprintf "call %s" func_name);
+      
+      (* 处理返回值 *)
+      (match dest_opt with
+       | Some dest ->
+           let dest_offset = -(dest + 1) * 4 in
+           append_string_with_newline buffer (Printf.sprintf "sw a0,%d(s0)" dest_offset)
+       | None -> ())
 
-(*函数调用
-# ── 1. 分配栈帧 ───────────────────────────────
-addi sp, sp, -<frame_size>    # frame_size >= 局部变量 + ra + s0
+(* 设置函数参数到栈帧 *)
+let setup_function_parameters buffer function_def =
+  let param_count = List.length function_def.params in
+  let max_params = min 8 param_count in
+  let rec setup_param index =
+    if index < max_params then begin
+      let target_offset = -(index + 1) * 4 in
+      append_string_with_newline buffer (Printf.sprintf "sw a%d,%d(s0)" index target_offset);
+      setup_param (index + 1)
+    end
+  in
+  setup_param 0
 
-# ── 2. 保存 callee‑saved 寄存器 ─────────────
-sw   ra, <off_ra>(sp)         # 保存返回地址
-sw   s0, <off_fp>(sp)         # 保存旧的帧指针
+(* 生成函数序言代码 *)
+let generate_function_prologue buffer function_name frame_size =
+  append_string_with_newline buffer (Printf.sprintf "%s:" function_name);
+  append_string_with_newline buffer (Printf.sprintf "addi sp,sp,-%d" frame_size);
+  append_string_with_newline buffer "sw ra,0(sp)";
+  append_string_with_newline buffer "sw s0,4(sp)";
+  append_string_with_newline buffer (Printf.sprintf "addi s0,sp,%d" frame_size)
 
-# ── 3. 建立新的帧指针 ───────────────────────
-mv   s0, sp                   # 之后所有局部变量、参数都通过 s0+固定偏移访问
-*)
+(* 生成函数结尾代码 *)
+let generate_function_epilogue buffer epilogue_label frame_size =
+  append_string_with_newline buffer (Printf.sprintf "%s:" epilogue_label);
+  append_string_with_newline buffer "lw ra,0(sp)";
+  append_string_with_newline buffer "lw s0,4(sp)";
+  append_string_with_newline buffer (Printf.sprintf "addi sp,sp,%d" frame_size);
+  append_string_with_newline buffer "ret"
 
-(*函数结尾
-__epilogue:
-# ── 1. 恢复栈顶到帧指针 ─────────────────────
-mv   sp, s0                   # 把 sp 恢复到进入函数时的位置
+(* 处理基本块列表 *)
+let process_blocks buffer epilogue_label blocks =
+  let rec process_block_list block_list =
+    match block_list with
+    | [] -> ()
+    | block :: remaining ->
+        append_string_with_newline buffer (block.lbl ^ ":");
+        List.iter (translate_instruction buffer epilogue_label) block.code;
+        process_block_list remaining
+  in
+  process_block_list blocks
 
-# ── 2. 恢复 callee‑saved 寄存器 ─────────────
-lw   s0, <off_fp>(sp)         # 恢复上层的帧指针
-lw   ra, <off_ra>(sp)         # 恢复返回地址
-
-# ── 3. 释放栈帧 ─────────────────────────────
-addi sp, sp, <frame_size>     # 回收本函数的栈空间
-
-# ── 4. 返回 ─────────────────────────────────
-ret
-
-*)
-
-let emit_prologue_params buf (f:func)   =
-  let params = f.params in
-  let para_count = List.length params in
-  (* 计算最大参数个数 *)
-  for i = 0 to (min 8 para_count-1) do
-    let dest_off = -(i+1)*4 in
-      (* 前8个参数从a0-a7寄存器获取 *)
-      w buf (Printf.sprintf "sw a%d,%d(s0)" i dest_off)
-      (* w buf (Printf.sprintf "PARA:%d" para_count) *)
-    (* else
-      (* 额外参数从调用者的栈帧获取 *)
-      let src_off = frame_size + (i - 8) * 4 in
-      w buf (Printf.sprintf "lw t0,%d(s0)" src_off);
-      w buf (Printf.sprintf "sw t0,%d(s0)" dest_off) *)
-  done
-
-let emit_func (f:func) =
-  let buf = Buffer.create 4096 in
-  let max_t = max_temp f in
-  (* 计算栈帧大小，保证16字节对齐 *)
-  let frame_size = ((max_t + 3) * 4 + 15) land (lnot 15) in
-  let epilogue = f.name ^ "__epilogue" in
+(* 生成单个函数的完整汇编代码 *)
+let create_function_assembly function_def =
+  let buffer = Buffer.create 4096 in
+  let max_temp = get_maximum_temp_id function_def in
+  let frame_size = ((max_temp + 3) * 4 + 15) land (lnot 15) in
+  let epilogue_label = function_def.name ^ "__epilogue" in
   
-  w buf (Printf.sprintf "%s:" f.name);
+  (* 生成函数序言 *)
+  generate_function_prologue buffer function_def.name frame_size;
   
-  (* prologue *)
-  w buf (Printf.sprintf "addi sp,sp,-%d" frame_size);
-  w buf "sw ra,0(sp)";          (* 保存返回地址 *)
-  w buf "sw s0,4(sp)";          (* 保存帧指针 *)
-  w buf (Printf.sprintf "addi s0,sp,%d" frame_size);  (* 设置新帧指针 *)
-  
-  (* 保存参数到栈帧 *)
-  emit_prologue_params buf f ;
+  (* 设置参数 *)
+  setup_function_parameters buffer function_def;
   
   (* 生成基本块代码 *)
-  List.iter (fun blk ->
-    w buf (blk.lbl ^ ":");
-    List.iter (emit_instr ~epilogue buf) blk.code
-  ) f.blocks;
+  process_blocks buffer epilogue_label function_def.blocks;
   
-  (* epilogue *)
-  w buf (Printf.sprintf "%s:" epilogue);
-  w buf "lw ra,0(sp)";          (* 恢复返回地址 *)
-  w buf "lw s0,4(sp)";          (* 恢复帧指针 *)
-  w buf (Printf.sprintf "addi sp,sp,%d" frame_size);  (* 恢复栈指针 *)
-  w buf "ret";
+  (* 生成函数结尾 *)
+  generate_function_epilogue buffer epilogue_label frame_size;
 
-  Buffer.contents buf
+  Buffer.contents buffer
 
-(* 2. 在 emit_program 里统一输出 .text/.global main *)
-let emit_program (prog:program) =
-  let buf = Buffer.create 8192 in
-  (* 整个汇编文件头，且仅此一次 *)
-  w buf ".text";
-  w buf ".globl main";
-  (* 然后把所有函数的代码拼上来 *)
-  List.iter (fun f ->
-    w buf "";               (* 空行分隔 *)
-    Buffer.add_string buf (emit_func f)
-  ) prog;
-  Buffer.contents buf
+(* 生成程序头部 *)
+let create_program_header buffer =
+  append_string_with_newline buffer ".text";
+  append_string_with_newline buffer ".globl main"
+
+(* 处理函数列表 *)
+let process_function_list buffer function_list =
+  let rec process_functions functions =
+    match functions with
+    | [] -> ()
+    | func :: remaining ->
+        append_string_with_newline buffer "";
+        Buffer.add_string buffer (create_function_assembly func);
+        process_functions remaining
+  in
+  process_functions function_list
+
+(* 生成完整程序的汇编代码 *)
+let create_program_assembly program_def =
+  let buffer = Buffer.create 8192 in
+  
+  (* 生成程序头部 *)
+  create_program_header buffer;
+  
+  (* 生成所有函数的代码 *)
+  process_function_list buffer program_def;
+  
+  Buffer.contents buffer
